@@ -213,5 +213,26 @@ Executable ini sudah dikonfigurasi dengan rpath portable (`$ORIGIN/deps/lib`), s
 
 ---
 
+## 🔀 Pilih Versi Node.js atau C++?
+
+Selain versi **C++20** di repositori ini, tersedia juga versi **Node.js (Discord.js)** di repositori terpisah:
+👉 **[sunandar3221/Bot-Server-Discord (Versi Node.js)](https://github.com/sunandar3221/Bot-Server-Discord)**
+
+### Perbandingan Kelebihan & Kekurangan
+
+| Aspek | ⚡ Versi C++20 (Repo Ini) | 🟨 Versi Node.js (`Bot-Server-Discord`) |
+| :--- | :--- | :--- |
+| **Performa & RAM** | Sangat ringan (native binary), konsumsi RAM jauh lebih kecil, cocok untuk VPS spesifikasi rendah. | Lebih boros RAM karena berjalan di atas runtime Node.js / V8. |
+| **Latensi** | Ultra-rendah (native event-loop D++). | Sedikit lebih tinggi dibanding native C++, namun tetap responsif. |
+| **Kelengkapan Fitur** | Fokus pada core fitur server (Utilitas, Moderasi, Jail, Ekonomi, Game, Leveling, Counting, Captcha & Web OAuth2). | Lebih lengkap untuk fitur tambahan berbasis ekosistem npm (seperti AI chat, YouTube downloader, TTS, Modmail, Ticket, dll.). |
+| **Kemudahan Modifikasi** | Perlu pemahaman C++20 dan kompilasi ulang (`make`) setiap kali ada perubahan kode. | Mudah diedit dan dijalankan langsung (`node index.js`) tanpa proses compile. |
+| **Setup & Dependensi** | Sudah dibantu `Makefile` pintar yang otomatis mengecek & mengunduh library **D++ (DPP)** di Linux/WSL. | Cukup `npm install` dan bisa langsung jalan lintas OS (Windows/Linux/macOS) tanpa compiler. |
+
+### 💡 Rekomendasi
+- **Pilih Versi C++ (`bot-discord-cpp`)** jika kamu ingin bot berjalan **super ringan, hemat RAM, stabil 24/7 di VPS/container Linux spesifikasi kecil**, dan hanya membutuhkan fitur inti moderasi, ekonomi, game, serta verifikasi.
+- **Pilih Versi Node.js (`Bot-Server-Discord`)** jika kamu ingin **langsung pakai tanpa compile**, mudah memodifikasi kode dengan JavaScript, atau membutuhkan fitur ekstra dari ekosistem npm (seperti AI, unduh media, TTS, dan lainnya).
+
+---
+
 ## 📄 Lisensi
 Proyek ini dilisensikan di bawah **GNU Affero General Public License v3.0 (AGPL-3.0)**. Lihat file [LICENSE](LICENSE) untuk detail lengkapnya.
