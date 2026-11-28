@@ -210,3 +210,8 @@ make
 ./discord_bot
 ```
 Executable ini sudah dikonfigurasi dengan rpath portable (`$ORIGIN/deps/lib`), sehingga dapat langsung dijalankan tanpa perlu setup `LD_LIBRARY_PATH`.
+
+---
+
+## 📄 Lisensi
+Proyek ini dilisensikan di bawah **GNU Affero General Public License v3.0 (AGPL-3.0)**. Lihat file [LICENSE](LICENSE) untuk detail lengkapnya.
