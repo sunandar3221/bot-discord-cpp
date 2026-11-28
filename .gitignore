@@ -1,0 +1,25 @@
+# Build artifacts & dependencies (auto-downloaded by Makefile)
+build/
+deps/
+discord_bot
+*.o
+*.out
+
+# Environment & sensitive credentials
+.env
+.env.*
+!.env.example
+
+# Runtime database / state JSON files
+economy.json
+jail.json
+levels.json
+settings.json
+counting.json
+warnings.json
+beta_applicants.json
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

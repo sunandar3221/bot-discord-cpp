@@ -1,171 +1,212 @@
-# Bot Discord Ngobrol :robot:
-Bot Discord multifungsi buat nemenin server tongkrongan lu. Sekarang hadir dalam dua versi: **Node.js (Discord.js)** dan **C++20 (D++ / DPP - Performa Tinggi)**!
+# 🤖 Discord Bot C++ Edition (High Performance)
+
+Implementasi ulang bot Discord dari **Node.js (Discord.js)** ke **C++20** menggunakan library **D++ (DPP)** untuk performa tinggi, efisiensi memori maksimal, dan latensi ultra-rendah.
 
 ---
 
-## :rocket: Cara Install dan Pakai
+## ⚡ Fitur Utama (C++)
 
-### 1. Persiapan Awal
-* Untuk versi **Node.js**: Pastiin kalian udah install **Node.js (v18+)** di perangkat kalian.
-* Untuk versi **C++ (Performa Tinggi)**: Pastiin compiler C++ modern (`g++` / GCC 10+) dan `make` sudah terinstall.
+1. **Performa Tinggi & Hemat Memori**:
+   - Berjalan sebagai native binary hasil kompilasi C++20.
+   - Menggunakan asynchronous event-loop dari **D++ (DPP)**.
+   - Konsumsi RAM jauh lebih hemat dibanding runtime Node.js / V8.
 
-### 2. Download Source Code
-Kalian bisa *download* code bot ini dengan cara klik tombol hijau **Code** di atas lalu pilih **Download ZIP**, atau lewat terminal/CMD:
-```bash
-git clone https://github.com/sunandar3221/Bot-Server-Discord.git
-cd Bot-Server-Discord-main
-```
+2. **Perintah Slash Command (/ Perintah)**:
+   - **Utilitas**:
+     - `/ping`: Cek latensi WebSocket & REST API Discord.
+     - `/say <teks>`: Mengulangi pesan pengguna.
+     - `/avatar [target]`: Menampilkan avatar pengguna dalam embed.
+     - `/bot`: Status informasi arsitektur bot C++.
+     - `/serverinfo`: Informasi statistik server Discord.
+     - `/userinfo [target]`: Informasi profil pengguna dan tanggal bergabung.
+     - `/coinflip`: Lempar koin (Angka / Gambar).
+     - `/dadu [sisi]`: Lempar dadu (D2 - D100).
+     - `/help`: Daftar bantuan lengkap perintah bot.
+   - **Moderasi**:
+     - `/clear <jumlah>`: Hapus massal pesan 1 - 100 dengan izin *Manage Messages*.
+     - `/kick <target>`: Kick member dari server (*Kick Members*).
+     - `/ban <target>`: Ban member dari server (*Ban Members*).
+     - `/jail <target> <durasi> <alasan>`: Mencabut role, memasang role penjara, mencatat di database, dan mengaktifkan timer rilis otomatis.
+     - `/unjail <target>`: Membebaskan member dari penjara dan mengembalikan role aslinya.
+     - `/warn tambah|lihat|hapus`: Sistem pencatatan peringatan (warning) member.
+   - **Sistem Verifikasi (In-Discord Captcha & Web OAuth2)**:
+     - `/setup-verify [channel] [tipe]`: Mengirim panel verifikasi ke channel Discord dengan opsi tipe `otomatis`, `captcha`, `web`, atau `keduanya` (*Administrator Only*).
+     - `/toggle-verify <metode> <status>`: Menyalakan atau mematikan sistem verifikasi `web` atau `captcha` secara realtime (*Administrator Only*). Saat verifikasi web dimatikan, web server port 3000 benar-benar ditutup dan mati total (socket unbind & close).
+     - `/verify [kode]`: Memulai verifikasi captcha langsung di Discord atau memasukkan kode verifikasi 5 karakter tanpa perlu membuka web browser.
+   - **Ekonomi & Kasino**:
+     - `/eco balance [user]`: Cek saldo dompet, bank, dan total kekayaan.
+     - `/eco daily`: Klaim reward harian (Cooldown 24 jam).
+     - `/eco work`: Bekerja dan dapat gaji acak (Cooldown 1 jam).
+     - `/eco deposit <jumlah>`: Simpan uang dompet ke bank.
+     - `/eco withdraw <jumlah>`: Tarik uang dari bank ke dompet.
+     - `/eco transfer <target> <jumlah>`: Transfer saldo ke teman.
+     - `/eco leaderboard`: Peringkat member terkaya di server.
+     - `/judi coinflip`: Taruhan tebak koin (Menang 2x).
+     - `/judi slots`: Taruhan mesin slot dengan berbagai multiplier hadiah.
+     - `/shop`: Daftar item toko eksklusif server.
+   - **Game Interaktif**:
+     - `/suit <pilihan>`: Batu Gunting Kertas melawan bot.
+     - `/tebak_angka <tebakan>`: Tebak angka rahasia 1 - 10.
+     - `/math_quiz`: Kuis hitung cepat dengan jawaban terselubung spoiler.
+     - `/slotmachine`: Mini game putar slot kasual.
+     - `/minesweeper`: Generator grid Minesweeper 6x6 interaktif dengan spoiler Discord.
+     - `/tod`: Truth or Dare dengan tombol interaktif Discord UI.
+     - `/russian`: Simulator Russian Roulette dengan silinder revolver acak.
 
-### 3. Install Dependencies & Build
-* **Versi JS**:
-  ```bash
-  npm install
-  ```
-* **Versi C++**:
-  ```bash
-  make
-  ```
-  *(Library D++ beserta runtime dependensi sudah dibundel di dalam `cpp/deps` sehingga langsung dapat dikompilasi tanpa perlu install paket sistem tambahan)*
+3. **Event Listener Otomatis**:
+   - **Auto-Moderasi Kata Kasar (`kasar`)**:
+     - Normalisasi teks leet-speak (`4` -> `a`, `3` -> `e`, `@` -> `a`, dll.) dan pembersihan karakter non-alfabet.
+     - Deteksi otomatis kata-kata kasar/makian.
+     - Penghapusan pesan otomatis dan peringatan di chat.
+   - **Respon Sapaan Ramah (`botbaik`)**:
+     - Mendeteksi sapaan bahasa Indonesia (`halo`, `hai`, `pagi`, `assalamualaikum`, dll.) dan bahasa Inggris (`hello`, `hi`, `morning`, dll.).
+     - Otomatis memberi reaction lambaian tangan 👋 dan membalas dengan kalimat ramah.
+   - **Channel Counting (`counting_otak`)**:
+     - Validasi urutan angka di channel khusus counting.
+     - Anti-maruk (mencegah member yang sama menghitung 2x berturut-turut).
+     - Otomatis reset ke 0 dan react 🤡 / 💀 jika terjadi kesalahan.
+     - React ✅ jika angka benar.
+   - **Sistem Leveling Chat (`event_level`)**:
+     - Cooldown 60 detik per pengguna untuk mencegah spam XP.
+     - Mendapat 10 - 25 XP per pesan yang lolos cooldown.
+     - Pengumuman naik level otomatis dengan embed perayaan (`level * 200 XP`).
+   - **Auto-Role Member Baru (`Auto_Role`)**:
+     - Memberikan role otomatis saat member bergabung.
+     - Mencegah bypass penjara (jika user sedang berstatus napi di `jail.json`, role normal tidak diberikan).
+   - **Auto-Unjail Background Worker**:
+     - Timer internal C++ yang memeriksa masa tahanan napi setiap 15 detik dan otomatis membebaskan user jika waktunya telah habis.
 
-### 4. Setting Token (.env)
-Buka file `.env` di folder utama bot:
+4. **Web Server OAuth2 (Embedded C++)**:
+   - Web server bawaan C++ ringan di port 3000 (dapat diubah via `.env`).
+   - Landing page modern dengan CSS gradient.
+   - Terintegrasi dengan status toggle verifikasi (menampilkan indikator status 🟢 Aktif / 🔴 Nonaktif).
+   - Endpoint `/callback` untuk proses integrasi otentikasi.
+
+---
+
+## 🛡️ Panduan Setup & Toggle Verifikasi (In-Discord Captcha & Web)
+
+Bot C++ mendukung 2 metode verifikasi:
+1. **Captcha In-Discord (Tanpa Buka Web)**:
+   - Member menekan tombol **🧩 Verifikasi Captcha** pada panel verifikasi atau mengetik `/verify`.
+   - Bot menampilkan kode acak 5 karakter secara ephemeral. Member menekan **📝 Ketik Kode** (Modal Dialog pop-up) atau mengetik `/verify kode:XXXXX`.
+   - Role Verified langsung diberikan dan role Unverified dicabut.
+2. **Web OAuth2**:
+   - Member diarahkan ke web portal via link OAuth2 browser.
+   - Saat dimatikan via toggle atau `.env`, port web server (3000) ditutup total.
+
+Kedua metode menggunakan pengaturan role yang sama (`VERIFIED_ROLE_ID` dan `UNVERIFIED_ROLE_ID`).
+
+### 1. Persiapan Role Server
+1. Buat role `Verified` (misal untuk member yang sudah lolos verifikasi).
+2. (Opsional) Buat role `Unverified`.
+3. **Penting**: Pastikan urutan Role Bot berada **di atas** role `Verified` / `Unverified` di pengaturan server Discord (Server Settings $\rightarrow$ Roles).
+
+### 2. Persiapan Discord Developer Portal (Khusus Web OAuth2)
+1. Buka [Discord Developer Portal](https://discord.com/developers/applications) $\rightarrow$ pilih aplikasi bot Anda.
+2. Buka tab **OAuth2** $\rightarrow$ **General**.
+3. Di bagian **Redirects**, klik **Add Redirect** dan isi:
+   - Lokal: `http://localhost:3000/callback`
+   - Hosting / VPS: `https://domain-kamu.com/callback` (atau IP publik server Anda)
+4. Simpan perubahan (*Save Changes*).
+5. Salin **Client ID** dan **Client Secret**.
+
+### 3. Konfigurasi `.env`
+Pastikan variabel berikut terisi di file `.env`:
 ```env
-TOKEN=masukin_token_rahasia_bot_kalian_di_sini
-CLIENT_ID=masukin_client_id_bot_kalian_di_sini
-GUILD_ID=masukin_id_server_kalian (biar slash command langsung muncul seketika)
-```
-
-### 5. Menjalankan Bot
-* **Versi JS**:
-  ```bash
-  npm start
-  # atau: node index.js
-  ```
-* **Versi C++**:
-  ```bash
-  make run
-  # atau: npm run start:cpp
-  # atau: ./cpp/discord_bot
-  ```
-
----
-
-## 🛡️ Panduan Lengkap Setup Verifikasi Server (Captcha In-Discord & Web OAuth2)
-
-Bot ini dilengkapi 2 metode verifikasi fleksibel yang dapat dinyalakan/dimatikan secara independen:
-1. **Verifikasi Captcha In-Discord (Cepat, Tanpa Buka Web)**:
-   - Member langsung memasukkan kode captcha di dalam Discord via modal dialog popup atau perintah `/verify <kode>`.
-   - Tidak perlu membuka web browser sama sekali.
-2. **Verifikasi Web OAuth2 (Anti-Alt & Anti-Raid)**:
-   - Member diarahkan untuk otorisasi akun Discord via portal web resmi bot.
-   - Jika dimatikan (`toggle off`), web server port 3000 **benar-benar ditutup mati total** (socket unbind & close).
-
-Kedua metode verifikasi menggunakan role yang sama: memberikan role **Verified** (Warga) dan mencabut role **Unverified**.
-
----
-
-### 1. Pengaturan Role di Server Discord
-1. Buka **Server Settings** $\rightarrow$ **Roles** di Discord Anda.
-2. Buat role untuk member yang telah sukses verifikasi (contoh nama: `Verified` atau `Warga`).
-3. (Opsional) Buat role untuk member yang belum verifikasi (contoh nama: `Unverified`).
-4. **PENTING (Role Hierarchy)**: Taruh posisi role Bot **di atas** role `Verified` dan `Unverified` dalam daftar role. Jika role bot di bawahnya, bot tidak memiliki izin untuk memberikan role.
-5. Klik kanan role `Verified` $\rightarrow$ pilih **Copy Role ID** (aktifkan *Developer Mode* di pengaturan akun Discord Anda).
-
----
-
-### 2. Pengaturan di Discord Developer Portal (Hanya jika pakai Web OAuth2)
-1. Buka [Discord Developer Portal](https://discord.com/developers/applications) dan klik aplikasi bot Anda.
-2. Pergi ke tab menu **OAuth2** $\rightarrow$ **General**.
-3. Di bagian **Redirects**, klik tombol **Add Redirect**.
-4. Masukkan URL callback bot Anda:
-   * **Pengujian di PC/Lokal**: `http://localhost:3000/callback`
-   * **Hosting VPS / Domain Publik**: `https://domain-kamu.com/callback` (atau `http://IP_VPS:3000/callback`)
-5. Klik tombol hijau **Save Changes**.
-6. Salin **Client ID** dan **Client Secret**.
-
----
-
-### 3. Konfigurasi File `.env`
-Buka file `.env` di folder utama bot dan atur parameter berikut:
-```env
-# ==========================================
-# 🛡️ VERIFICATION SETTINGS
-# ==========================================
-# Toggle Verifikasi Web OAuth2 (true = Aktif, false = Nonaktif/Mati Total)
 ENABLE_WEB_VERIFICATION=true
-
-# Toggle Verifikasi Captcha In-Discord (true = Aktif, false = Nonaktif)
 ENABLE_CAPTCHA_VERIFICATION=true
-
-# Port web server (default: 3000)
 PORT=3000
-
-# Client Secret dari Developer Portal tab OAuth2
-CLIENT_SECRET=masukin_client_secret_kamu_di_sini
-
-# Redirect URI yang didaftarkan di Developer Portal tadi
+CLIENT_ID=client_id_kamu
+CLIENT_SECRET=client_secret_kamu
 REDIRECT_URI=http://localhost:3000/callback
-
-# ID Server Discord Anda
-GUILD_ID=123456789012345678
-
-# ID Role yang diberikan setelah verifikasi sukses (Role Member / Warga)
-VERIFIED_ROLE_ID=1247424846695235594
-
-# ID Role unverified yang dicabut setelah sukses (Role Non Verified)
-UNVERIFIED_ROLE_ID=1249295746935689246
+GUILD_ID=id_server_kamu
+VERIFIED_ROLE_ID=id_role_verified
+UNVERIFIED_ROLE_ID=id_role_unverified
 ```
 
----
-
-### 4. Mengirim Panel Verifikasi ke Channel Server
-Masuk ke channel tempat member baru verifikasi (misal `#verifikasi`), lalu jalankan:
+### 4. Kirim Panel ke Channel
+Jalankan perintah berikut di channel Discord:
 ```
 /setup-verify
 ```
-Pilihan parameter tambahan:
-* `/setup-verify tipe:captcha` $\rightarrow$ Panel khusus Verifikasi Captcha In-Discord (tombol input kode langsung di Discord).
-* `/setup-verify tipe:web` $\rightarrow$ Panel khusus Verifikasi Web OAuth2.
-* `/setup-verify tipe:keduanya` $\rightarrow$ Panel lengkap berisi tombol Captcha dan tombol Web.
-* `/setup-verify tipe:otomatis channel:#verifikasi` $\rightarrow$ Mengirim ke channel tertentu dan menyesuaikan tombol secara dinamis dengan metode yang sedang aktif.
+Opsi lanjutan:
+```
+/setup-verify tipe:captcha channel:#verifikasi
+/setup-verify tipe:web channel:#verifikasi
+/setup-verify tipe:keduanya channel:#verifikasi
+```
+
+### 5. Cara Menyalakan / Mematikan Verifikasi (Toggle)
+* **Via Slash Command (Realtime tanpa restart)**:
+  - Verifikasi Web:
+    - `/toggle-verify metode:web status:🟢 Aktif (ON)`
+    - `/toggle-verify metode:web status:🔴 Nonaktif (OFF)` *(Server HTTP port 3000 seketika dimatikan total)*
+  - Verifikasi Captcha:
+    - `/toggle-verify metode:captcha status:🟢 Aktif (ON)`
+    - `/toggle-verify metode:captcha status:🔴 Nonaktif (OFF)`
+  *(Status langsung tersimpan di `settings.json`)*
+* **Via File `.env` (Startup)**:
+  - `ENABLE_WEB_VERIFICATION=true` atau `false`
+  - `ENABLE_CAPTCHA_VERIFICATION=true` atau `false`
 
 ---
 
-### 5. Cara Menyalakan & Mematikan Verifikasi (Toggle ON / OFF)
+## 📁 Struktur Direktori C++
 
-Anda dapat menyalakan atau mematikan metode verifikasi kapan saja:
-
-* **Cara 1: Lewat Slash Command Discord (Realtime tanpa perlu restart bot)**
-  Perintah khusus Administrator:
-  * **Toggle Verifikasi Web**:
-    ```
-    /toggle-verify metode:web status:🟢 Aktif (ON)
-    /toggle-verify metode:web status:🔴 Nonaktif (OFF)
-    ```
-    > 💡 **Catatan**: Ketika Web Verification di-toggle `OFF`, Web Server (port 3000) **benar-benar dimatikan seketika** (socket ditutup), sehingga tidak membuka port dan tidak memakan port komputer/VPS. Ketika di-toggle `ON`, server otomatis menyala kembali.
-  * **Toggle Verifikasi Captcha In-Discord**:
-    ```
-    /toggle-verify metode:captcha status:🟢 Aktif (ON)
-    /toggle-verify metode:captcha status:🔴 Nonaktif (OFF)
-    ```
-
-* **Cara 2: Lewat File `.env` (Konfigurasi Permanen)**
-  * `ENABLE_WEB_VERIFICATION=true` atau `false`
-  * `ENABLE_CAPTCHA_VERIFICATION=true` atau `false`
+```
+cpp/
+├── CMakeLists.txt              # Konfigurasi build CMake standar
+├── Makefile                    # Makefile siap pakai (g++ / make)
+├── README.md                   # Dokumentasi lengkap bot C++
+├── deps/                       # Pustaka D++ (DPP) & dependensi yang dibundel
+│   ├── include/dpp/            # Header C++ library DPP
+│   └── lib/                    # Shared library (libdpp.so, OpenSSL 3 runtime)
+├── include/
+│   ├── config.hpp              # Loader konfigurasi .env & helper OAuth2 URL
+│   ├── database.hpp            # Wrapper database JSON thread-safe & settings
+│   ├── commands/
+│   │   ├── utility_commands.hpp
+│   │   ├── moderation_commands.hpp
+│   │   ├── economy_commands.hpp
+│   │   ├── game_commands.hpp
+│   │   └── verification_commands.hpp
+│   ├── events/
+│   │   ├── message_events.hpp
+│   │   ├── guild_events.hpp
+│   │   └── interaction_events.hpp
+│   └── web/
+│       └── oauth_server.hpp
+└── src/
+    ├── main.cpp                # Titik masuk utama program bot
+    ├── config.cpp              # Implementasi parsing .env & URL encoding
+    ├── database.cpp            # I/O JSON economy, levels, jail, counting, settings
+    ├── commands/
+    │   ├── utility_commands.cpp
+    │   ├── moderation_commands.cpp
+    │   ├── economy_commands.cpp
+    │   ├── game_commands.cpp
+    │   └── verification_commands.cpp
+    ├── events/
+    │   ├── message_events.cpp
+    │   ├── guild_events.cpp
+    │   └── interaction_events.cpp
+    └── web/
+        └── oauth_server.cpp
+```
 
 ---
 
-### 6. Alur Verifikasi Captcha In-Discord
-1. Member mengklik tombol **🧩 Verifikasi Captcha** pada panel verifikasi atau mengetik `/verify`.
-2. Bot mengirim embed personal (ephemeral) yang menampilkan **Kode Captcha Acak 5 Karakter**.
-3. Member mengklik tombol **📝 Ketik Kode** (akan membuka formulir Modal Dialog pop-up di Discord) atau mengetik `/verify kode:XXXXX`.
-4. Jika kode benar, bot seketika memberikan role Verified/Warga, mencabut role Unverified, dan mengirim log ke channel log server.
-5. Tanpa perlu browser web atau link keluar Discord!
+## 🛠️ Cara Kompilasi dan Menjalankan
 
----
+### 1. Kompilasi
+```bash
+cd cpp
+make
+```
 
-## ⚡ Dokumentasi C++ Edition
-Untuk detail arsitektur teknis C++, daftar seluruh 30+ slash command, event listener, dan modul C++, silakan baca [cpp/README.md](cpp/README.md).
-
----
-Kalau ada *error* atau *bug*, feel free buat buka **Issues** di repo ini ya!
+### 2. Menjalankan Bot
+```bash
+./discord_bot
+```
+Executable ini sudah dikonfigurasi dengan rpath portable (`$ORIGIN/deps/lib`), sehingga dapat langsung dijalankan tanpa perlu setup `LD_LIBRARY_PATH`.
